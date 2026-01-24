@@ -83,20 +83,33 @@ export default function Portfolio() {
                 </motion.div>
 
                 <motion.div
-                    className={styles.tabs}
+                    className={styles.tabsWrapper}
                     initial={{ opacity: 0, y: 20 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.6, delay: 0.1 }}
                 >
-                    {categories.map((category) => (
-                        <button
-                            key={category}
-                            className={`${styles.tab} ${activeCategory === category ? styles.active : ''}`}
-                            onClick={() => setActiveCategory(category)}
-                        >
-                            {category}
-                        </button>
-                    ))}
+                    <div className={styles.tabs}>
+                        {categories.map((category) => (
+                            <button
+                                key={category}
+                                className={`${styles.tab} ${activeCategory === category ? styles.active : ''}`}
+                                onClick={() => setActiveCategory(category)}
+                            >
+                                {activeCategory === category && (
+                                    <motion.div
+                                        layoutId="activeTab"
+                                        className={styles.activeBackground}
+                                        transition={{
+                                            type: 'spring',
+                                            stiffness: 380,
+                                            damping: 30,
+                                        }}
+                                    />
+                                )}
+                                <span className={styles.tabText}>{category}</span>
+                            </button>
+                        ))}
+                    </div>
                 </motion.div>
 
                 <div className={styles.grid}>

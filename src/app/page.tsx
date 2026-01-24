@@ -8,6 +8,7 @@ import Pricing from '@/components/Pricing';
 import FAQ from '@/components/FAQ';
 import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
+import AnimatedSection from '@/components/AnimatedSection';
 
 export default function Home() {
     return (
@@ -15,13 +16,27 @@ export default function Home() {
             <Navbar />
             <main>
                 <Hero />
-                <TrustedBy />
-                <Portfolio />
-                <Services />
-                <Process />
-                <Pricing />
-                <FAQ />
-                <CTA />
+                <AnimatedSection>
+                    <TrustedBy />
+                </AnimatedSection>
+                <AnimatedSection delay={0.1}>
+                    <Portfolio />
+                </AnimatedSection>
+                <AnimatedSection delay={0.1}>
+                    <Services />
+                </AnimatedSection>
+                <AnimatedSection delay={0.1}>
+                    <Process />
+                </AnimatedSection>
+                <AnimatedSection delay={0.1}>
+                    <Pricing />
+                </AnimatedSection>
+                <AnimatedSection delay={0.1}>
+                    <FAQ />
+                </AnimatedSection>
+                <AnimatedSection delay={0.1}>
+                    <CTA />
+                </AnimatedSection>
             </main>
             <Footer />
         </>

@@ -7,40 +7,40 @@
   --bg-tertiary: #1A1A1A;
   --bg-card: #0F0F0F;
   --bg-card-hover: #161616;
-  
+
   /* Accent Colors */
   --accent-primary: #FF7023;
   --accent-primary-hover: #FF8A47;
   --accent-secondary: #46792E;
   --accent-tertiary: #003F37;
-  
+
   /* Text Colors */
   --text-primary: #FFFFFF;
   --text-secondary: #A1A1A1;
   --text-tertiary: #6B6B6B;
   --text-muted: #4A4A4A;
-  
+
   /* Border Colors */
   --border-primary: #2A2A2A;
   --border-secondary: #1F1F1F;
-  
+
   /* Gradient */
   --gradient-glow: radial-gradient(ellipse at center, rgba(255, 112, 35, 0.15) 0%, transparent 70%);
   --gradient-card: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
-  
+
   /* Typography */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  
+
   /* Spacing */
   --section-padding: 120px;
   --container-max: 1280px;
   --container-padding: 24px;
-  
+
   /* Transitions */
   --transition-fast: 0.15s ease;
   --transition-base: 0.3s ease;
   --transition-slow: 0.5s ease;
-  
+
   /* Border Radius */
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -56,7 +56,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+  /* Let Lenis handle smooth scrolling */
 }
 
 body {
@@ -69,8 +70,26 @@ body {
   overflow-x: hidden;
 }
 
+/* Hide default cursor on desktop */
+@media (hover: hover) and (pointer: fine) {
+
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    cursor: none !important;
+  }
+}
+
 /* Typography */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -281,13 +300,27 @@ a:hover {
   justify-content: space-between;
 }
 
-.gap-sm { gap: 8px; }
-.gap-md { gap: 16px; }
-.gap-lg { gap: 24px; }
-.gap-xl { gap: 32px; }
+.gap-sm {
+  gap: 8px;
+}
+
+.gap-md {
+  gap: 16px;
+}
+
+.gap-lg {
+  gap: 24px;
+}
+
+.gap-xl {
+  gap: 32px;
+}
 
 /* Text Utilities */
-.text-center { text-align: center; }
+.text-center {
+  text-align: center;
+}
+
 .text-gradient {
   background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
   -webkit-background-clip: text;
@@ -297,74 +330,105 @@ a:hover {
 
 /* Animation Keyframes */
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes fadeInUp {
-  from { 
-    opacity: 0; 
+  from {
+    opacity: 0;
     transform: translateY(30px);
   }
-  to { 
-    opacity: 1; 
+
+  to {
+    opacity: 1;
     transform: translateY(0);
   }
 }
 
 @keyframes fadeInDown {
-  from { 
-    opacity: 0; 
+  from {
+    opacity: 0;
     transform: translateY(-30px);
   }
-  to { 
-    opacity: 1; 
+
+  to {
+    opacity: 1;
     transform: translateY(0);
   }
 }
 
 @keyframes slideInLeft {
-  from { 
-    opacity: 0; 
+  from {
+    opacity: 0;
     transform: translateX(-50px);
   }
-  to { 
-    opacity: 1; 
+
+  to {
+    opacity: 1;
     transform: translateX(0);
   }
 }
 
 @keyframes slideInRight {
-  from { 
-    opacity: 0; 
+  from {
+    opacity: 0;
     transform: translateX(50px);
   }
-  to { 
-    opacity: 1; 
+
+  to {
+    opacity: 1;
     transform: translateX(0);
   }
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes glow {
-  0%, 100% { 
+
+  0%,
+  100% {
     box-shadow: 0 0 20px rgba(255, 112, 35, 0.3);
   }
-  50% { 
+
+  50% {
     box-shadow: 0 0 40px rgba(255, 112, 35, 0.5);
   }
 }
@@ -374,11 +438,11 @@ a:hover {
   :root {
     --section-padding: 80px;
   }
-  
+
   .grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
-  
+
   .grid-3 {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -389,13 +453,13 @@ a:hover {
     --section-padding: 60px;
     --container-padding: 20px;
   }
-  
+
   .grid-4,
   .grid-3,
   .grid-2 {
     grid-template-columns: 1fr;
   }
-  
+
   .hide-mobile {
     display: none !important;
   }
